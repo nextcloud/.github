@@ -75,7 +75,7 @@ jobs:
 
     services:
       oracle:
-        image: ghcr.io/gvenzl/oracle-${{ matrix.oci-versions < 23 && 'xe' || 'free'  }}:${{ matrix.oci-versions }}
+        image: ghcr.io/gvenzl/oracle-${{ matrix.oci-versions < 23 && 'xe' || 'free'  }}:${{ matrix.oci-versions }}-slim
 
         # Provide passwords and other environment variables to container
         env:
