@@ -47,6 +47,10 @@ In order to constantly increase the quality of our software we can no longer acc
 It is a must have that changed and added code segments are unit tested.
 In some areas unit testing is hard (aka almost impossible) as of today - in these areas refactoring WHILE fixing a bug is encouraged to enable unit testing.
 
+### Database migrations
+
+In order to reduce the workload on admins, we keep the amount of migrations in non-major releases to the minimum. For the server repository and shipped apps, migrations will be blocked by default and accepted on case-per-case basis.
+
 ### Sign your work
 
 We use the Developer Certificate of Origin (DCO) as a additional safeguard
