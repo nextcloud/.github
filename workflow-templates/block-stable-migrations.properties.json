@@ -1,0 +1,5 @@
+{
+    "name": "Block migrations on stable branches",
+    "description": "Add a failing github action when a PR against a stablexx branch adds a database migration. Meant for apps shipped with server.",
+    "iconName": "octicon git-pull-request-closed"
+}
