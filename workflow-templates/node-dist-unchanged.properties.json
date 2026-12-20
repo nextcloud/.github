@@ -1,0 +1,13 @@
+{
+  "name": "Unchanged assets workflow",
+  "description": "Check that assets in js/ and css/ are not modified by PRs",
+  "iconName": "octicon codescan-checkmark",
+  "categories": [
+    "JavaScript",
+    "node",
+    "npm"
+  ],
+  "filePatterns": [
+    "^.github/npmbuildbot.json$"
+  ]
+}
