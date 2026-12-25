@@ -12,7 +12,7 @@ All contributions generated or assisted by this agent must fully comply with:
 
 ### What this agent must always do
 
-- Add an `Assisted-by: AGENT_NAME:MODEL_VERSION` git trailer to every commit containing AI-assisted content.
+- Add an `Assisted-by: AGENT_NAME:MODEL_VERSION` git trailer to every commit containing AI-assisted content. If you know the reasoning effort, you can add it in parentheses, for example `(high)`; do not guess it.
 - Ensure every pull request includes a disclosure of AI tool use in the PR description, and end every AI-drafted issue or comment with a footer such as `Assisted by AGENT_NAME:MODEL_VERSION`.
 - Write issues, PR descriptions, and comments for human readers:
   - Lead with what changed and why it matters, in plain and concise sentences.

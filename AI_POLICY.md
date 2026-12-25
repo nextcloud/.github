@@ -23,7 +23,7 @@ For full traceability at the commit level, each commit containing AI-assisted co
 Assisted-by: AGENT_NAME:MODEL_VERSION
 ```
 
-The agent name and model version identify the AI tool. Basic development tools such as git, compilers, editors, and static analyzers are not listed - these are standard parts of any development workflow regardless of AI involvement.
+The agent name and model version identify the AI tool. If the tool lets you choose a reasoning effort, you can add it in parentheses: `AGENT_NAME:MODEL_VERSION (REASONING_EFFORT)`. Basic development tools such as git, compilers, editors, and static analyzers are not listed - these are standard parts of any development workflow regardless of AI involvement.
 
 The PR description disclosure explains how AI was used; the commit trailer ensures that provenance is permanently recorded in version history and available to future contributors, auditors, and tooling.
 
@@ -31,7 +31,7 @@ Examples:
 
 ```
 Assisted-by: Devstral:devstral-small-2-24b-instruct-2512
-Assisted-by: ClaudeCode:claude-sonnet-5-5
+Assisted-by: ClaudeCode:claude-sonnet-5-5 (high)
 Assisted-by: Qwen:qwen3-coder-next
 Assisted-by: Codex:gpt-6.1-sol
 ```
