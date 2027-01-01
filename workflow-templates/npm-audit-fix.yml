@@ -14,13 +14,14 @@ on:
     # At 22:30 on Saturdays
     - cron: '30 22 * * 6'
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   matrix:
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-latest-low"') }}
+
+    permissions:
+      contents: read
 
     outputs:
       branches: ${{ steps.branches.outputs.branches }}
@@ -41,6 +42,11 @@ jobs:
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '"ubuntu-latest"') }}
 
     needs: matrix
+
+    permissions:
+      # Needed by the GITHUB_TOKEN to approve the PR and enable auto merge
+      contents: write
+      pull-requests: write
 
     env:
       # env variable for maintainers: 'false' disables auto-merge for these pull requests
