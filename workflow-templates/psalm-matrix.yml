@@ -20,25 +20,52 @@ permissions:
 jobs:
   matrix:
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-latest-low"') }}
+    permissions:
+      contents: read
+      pull-requests: read
+
     outputs:
+      src: ${{ steps.changes.outputs.src }}
       ocp-matrix: ${{ steps.versions.outputs.ocp-matrix }}
       php-min: ${{ steps.versions.outputs.php-min }}
     steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: changes
+        continue-on-error: true
+        with:
+          filters: |
+            src:
+              - '.github/workflows/**'
+              - 'appinfo/**'
+              - 'lib/**'
+              - 'templates/**'
+              - 'tests/**'
+              - 'vendor/**'
+              - 'vendor-bin/**'
+              - 'composer.json'
+              - 'composer.lock'
+              - 'psalm*.xml'
+
       - name: Checkout app
+        if: steps.changes.outputs.src != 'false'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Get version matrix
+        if: steps.changes.outputs.src != 'false'
         id: versions
         uses: nextcloud-libraries/nextcloud-version-matrix@d96fc6d3fd6cb9fc67f92d72aed808e802a5e65b # v1.3.6
 
       - name: Check enforcement of minimum PHP version ${{ steps.versions.outputs.php-min }} in psalm.xml
+        if: steps.changes.outputs.src != 'false'
         run: grep 'phpVersion="${{ steps.versions.outputs.php-min }}' psalm.xml
 
   static-analysis:
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '"ubuntu-latest"') }}
     needs: matrix
+    if: needs.matrix.outputs.src != 'false'
+
     strategy:
       # do not stop on another job's failure
       fail-fast: false
@@ -86,7 +113,7 @@ jobs:
 
   summary:
     runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-latest-low"') }}
-    needs: static-analysis
+    needs: [matrix, static-analysis]
 
     if: always()
 
@@ -94,4 +121,4 @@ jobs:
 
     steps:
       - name: Summary status
-        run: if ${{ needs.static-analysis.result != 'success' }}; then exit 1; fi
+        run: if ${{ needs.matrix.outputs.src != 'false' && needs.static-analysis.result != 'success' }}; then exit 1; fi
